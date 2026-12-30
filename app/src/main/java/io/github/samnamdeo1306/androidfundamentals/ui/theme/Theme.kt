@@ -1,4 +1,4 @@
-package com.example.androidfundamentls.ui.theme
+package io.github.samnamdeo1306.androidfundamentals.ui.theme
 
 import android.app.Activity
 import android.os.Build
@@ -34,7 +34,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun AndroidFundamentlsTheme(
+fun AndroidFundamentalsTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
     dynamicColor: Boolean = true,
