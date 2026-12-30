@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,7 +48,7 @@ class SavedCounterViewModel(private val savedStateHandle: SavedStateHandle) : Vi
     }
 }
 
-/** Shows the same counter held in three places, to compare what each one survives. */
+/** Shows the same counter held in four places, to compare what each one survives. */
 @Composable
 fun ProcessDeathScreen(
     modifier: Modifier = Modifier,
@@ -55,6 +56,7 @@ fun ProcessDeathScreen(
     savedViewModel: SavedCounterViewModel = viewModel(),
 ) {
     var rememberCount by remember { mutableIntStateOf(0) }
+    var saveableCount by rememberSaveable { mutableIntStateOf(0) }
     val plainCount by plainViewModel.count.collectAsStateWithLifecycle()
     val savedCount by savedViewModel.count.collectAsStateWithLifecycle()
 
@@ -65,6 +67,7 @@ fun ProcessDeathScreen(
         // A new process ID after returning to the app proves the old process died.
         Text("Process ID: ${Process.myPid()}", style = MaterialTheme.typography.titleLarge)
         CounterRow("remember", rememberCount, onIncrement = { rememberCount++ })
+        CounterRow("rememberSaveable", saveableCount, onIncrement = { saveableCount++ })
         CounterRow("ViewModel", plainCount, onIncrement = plainViewModel::increment)
         CounterRow("SavedStateHandle", savedCount, onIncrement = savedViewModel::increment)
     }
