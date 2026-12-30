@@ -1,4 +1,4 @@
-package com.example.androidfundamentls
+package io.github.samnamdeo1306.androidfundamentals
 
 import org.junit.Test
 

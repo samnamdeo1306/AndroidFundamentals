@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Android(Fundamentls"
+rootProject.name = "AndroidFundamentals"
 include(":app")
  

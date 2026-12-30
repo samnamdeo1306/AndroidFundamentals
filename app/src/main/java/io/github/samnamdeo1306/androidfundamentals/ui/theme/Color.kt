@@ -1,4 +1,4 @@
-package com.example.androidfundamentls.ui.theme
+package io.github.samnamdeo1306.androidfundamentals.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

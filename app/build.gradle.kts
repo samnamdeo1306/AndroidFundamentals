@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.androidfundamentls"
+    namespace = "io.github.samnamdeo1306.androidfundamentals"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.androidfundamentls"
+        applicationId = "io.github.samnamdeo1306.androidfundamentals"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
