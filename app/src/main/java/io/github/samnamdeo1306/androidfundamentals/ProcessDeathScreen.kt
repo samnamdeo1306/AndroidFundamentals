@@ -70,6 +70,7 @@ fun ProcessDeathScreen(
         CounterRow("rememberSaveable", saveableCount, onIncrement = { saveableCount++ })
         CounterRow("ViewModel", plainCount, onIncrement = plainViewModel::increment)
         CounterRow("SavedStateHandle", savedCount, onIncrement = savedViewModel::increment)
+        LoopDemoButton()
     }
 }
 
