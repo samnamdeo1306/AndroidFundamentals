@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -61,7 +63,7 @@ fun ProcessDeathScreen(
     val savedCount by savedViewModel.count.collectAsStateWithLifecycle()
 
     Column(
-        modifier = modifier.padding(16.dp),
+        modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         // A new process ID after returning to the app proves the old process died.
@@ -71,6 +73,8 @@ fun ProcessDeathScreen(
         CounterRow("ViewModel", plainCount, onIncrement = plainViewModel::increment)
         CounterRow("SavedStateHandle", savedCount, onIncrement = savedViewModel::increment)
         LoopDemoButton()
+        BigStateDemo()
+        FileBackedStateDemo()
     }
 }
 
